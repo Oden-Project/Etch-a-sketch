@@ -1,26 +1,64 @@
-const container = document.getElementById('container'); 
-const totalCells = 16 * 16; 
+const container = document.getElementById("container");
+const newCanvas = document.getElementById("newCanvas");
+const reset = document.getElementById("clearCanvas");
 
-// 1. First, create and append all 256 cells to the DOM
-for (let i = 0; i < totalCells; i++) { 
-  const cell = document.createElement("div"); 
-  cell.classList.add("grid-cell"); 
-  container.appendChild(cell); 
-} 
+function createGrid(size) {
+  clearCanvas();
+  container.style.setProperty("--grid-size", size);
 
-function cellRandomColour(){ 
-  const letters = '0123456789ABCDEF'; 
-  let color = '#'; 
-  for (let i = 0; i < 6; i++){ 
-    color += letters[Math.floor(Math.random() * 16)]; 
-  } 
-  return color; 
-} 
+  for (let i = 0; i < size * size; i++) {
+    const cell = document.createElement("div");
+    cell.classList.add("grid-cell");
 
-const gridCells = document.querySelectorAll('.grid-cell'); 
+    cell.addEventListener("mouseover", () => {
+      cell.style.backgroundColor = cellRandomColour();
+    });
 
-gridCells.forEach(gridCell => { 
-  gridCell.addEventListener('mouseover', function() { 
-    this.style.backgroundColor = cellRandomColour(); 
-  }); 
+    cell.addEventListener("mouseenter", () => {
+  let currentOpacity = parseFloat(cell.style.opacity) || 0;
+  if (currentOpacity < 1) {
+    cell.style.opacity = Math.min(currentOpacity + 0.1, 1).toFixed(1);
+  }
 });
+    container.appendChild(cell);
+  }
+}
+
+function cellRandomColour() {
+  const letters = "0123456789ABCDEF";
+  let color = "#";
+  for (let i = 0; i < 6; i++) {
+    color += letters[Math.floor(Math.random() * 16)];
+  }
+  return color;
+}
+
+function clearCanvas() {
+  container.replaceChildren();
+}
+
+function resetCanvas() {
+  container.querySelectorAll(".grid-cell").forEach((cell) => {
+    cell.style.backgroundColor = "#fff";
+  });
+}
+
+newCanvas.addEventListener("click", () => {
+  const input = prompt("Enter new canvas size (1-100):");
+
+  if (input === null) return;
+
+  const size = Number(input);
+
+  if (!Number.isInteger(size) ||
+      size < 1 || size > 100) {
+    alert("Invalid input. Please enter a whole number between 1 and 100.");
+    return;
+  }
+
+  createGrid(size);
+});
+
+reset.addEventListener("click", resetCanvas);
+
+createGrid(16);
