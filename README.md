@@ -1,7 +1,9 @@
 ### Etch-A-Sketch
 Etch a sketch JS 
 from The Odin Project
-Link: [text](https://www.theodinproject.com/)
+
+
+Link: [theodinproject.com](https://www.theodinproject.com/)
 
 
 ### Features
